@@ -39,6 +39,12 @@ npm run dev
 
 App runs at http://localhost:5173 with `/api` proxied to the backend.
 
+## Troubleshooting
+
+- **"Cannot reach the server" / "Failed to fetch":** the backend is not running. Start it with `cd backend && mvn spring-boot:run` and wait for `Started LiteracyIndiaApplication`.
+- **"Not valid JSON" errors:** the frontend handled `/api` requests itself instead of proxying them to the backend. Use `npm run dev` or `npm run preview` — both proxy `/api` to port 8080 — with the backend running.
+- Open the app at http://localhost:5173 (frontend), not on port 8080.
+
 ### Demo accounts (seeded on first start)
 
 | Role   | Email                  | Password    |
