@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
   error:
     include-message: always
 
@@ -20,6 +20,8 @@ spring:
       enabled: true
 
 app:
+  cors:
+    allowed-origins: "${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173}"
   jwt:
     secret: ${JWT_SECRET:3o1OJ2YsBrpwJRF8Wq7jSsI5WjAs+9uvoaH+iWMOODx4DeFXgv+64TwTNa6Op3Ah}
     expiration-ms: 86400000
