@@ -97,6 +97,30 @@ Backend settings live in `backend/src/main/resources/application.yml`:
         └── pages/      Landing, auth, catalog, learn, quiz, admin…
 ```
 
+## Deploy with Render and Vercel
+
+The repository includes a Docker-based Render Blueprint in `render.yaml`.
+
+1. In Render, create a web service from this repository using the Blueprint, or create a Docker web service with:
+   - Dockerfile path: `backend/Dockerfile`
+   - Docker context: `.`
+2. When prompted for `CORS_ALLOWED_ORIGINS`, enter your Vercel frontend URL, for example `https://your-app.vercel.app`. `JWT_SECRET` is generated automatically.
+3. Render provides the backend URL, for example `https://your-api.onrender.com`.
+4. In Vercel, add a `vercel.json` file with a rewrite from `/api/*` to that backend URL:
+
+```json
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://your-api.onrender.com/api/:path*"
+    }
+  ]
+}
+```
+
+The Node/Yarn Render configuration is not suitable for the Spring Boot backend; use the Docker configuration instead.
+
 ## Production checklist
 
 - Set a strong `JWT_SECRET` and change all seeded account passwords
