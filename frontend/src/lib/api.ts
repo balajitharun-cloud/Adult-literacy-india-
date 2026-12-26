@@ -23,13 +23,36 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     headers['Authorization'] = `Bearer ${token}`
   }
 
-  const response = await fetch(`/api${path}`, { ...options, headers })
+  let response: Response
+  try {
+    response = await fetch(`/api${path}`, { ...options, headers })
+  } catch {
+    throw new ApiError(
+      'Cannot reach the server. Start the backend first: cd backend && mvn spring-boot:run',
+      0,
+    )
+  }
+
   const text = await response.text()
-  const data = text ? JSON.parse(text) : null
+  let data: unknown = null
+  if (text) {
+    try {
+      data = JSON.parse(text)
+    } catch {
+      data = null
+    }
+  }
 
   if (!response.ok) {
-    const message = data?.message || data?.error || `Request failed (${response.status})`
+    const body = data as { message?: string; error?: string } | null
+    const message = body?.message || body?.error || `Request failed (${response.status})`
     throw new ApiError(message, response.status)
+  }
+  if (data === null) {
+    throw new ApiError(
+      'The server returned an unexpected response. Make sure the backend is running on port 8080.',
+      response.status,
+    )
   }
   return data as T
 }
