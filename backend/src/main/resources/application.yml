@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: literacy-india-backend
+  datasource:
+    url: jdbc:h2:mem:literacy
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:3o1OJ2YsBrpwJRF8Wq7jSsI5WjAs+9uvoaH+iWMOODx4DeFXgv+64TwTNa6Op3Ah}
+    expiration-ms: 86400000
